@@ -1,0 +1,57 @@
+{% comment %}
+  Shopify Online Store 2.0 Section: Free Browser Call Button for International Customers
+  Create your verified /reach/<slug> link at https://internationalcall.co/business/call-button
+  Self-serve prepaid credit with hard per-call, daily, and monthly spend caps. No contract.
+{% endcomment %}
+
+<section class="ic-call-button-section" style="padding:24px 0;text-align:center;">
+  {% if section.settings.heading != blank %}
+    <h2 style="margin:0 0 8px;font-size:1.35rem;font-weight:600;">{{ section.settings.heading | escape }}</h2>
+  {% endif %}
+  {% if section.settings.subtext != blank %}
+    <p style="margin:0 0 16px;color:#475569;font-size:0.95rem;">{{ section.settings.subtext | escape }}</p>
+  {% endif %}
+
+  {% if section.settings.embed_mode == 'iframe' %}
+    <iframe
+      src="https://internationalcall.co/reach/{{ section.settings.line_slug | escape }}?embed=1"
+      title="Call {{ section.settings.business_name | escape }} free"
+      allow="microphone"
+      style="width:100%;max-width:440px;height:480px;border:1px solid #E2E8F0;border-radius:16px;background:#FFFFFF;"
+      loading="lazy"
+    ></iframe>
+  {% else %}
+    <a
+      href="https://internationalcall.co/reach/{{ section.settings.line_slug | escape }}"
+      target="_blank"
+      rel="noopener"
+      style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:9999px;background:#2563EB;color:#FFFFFF;font-weight:600;text-decoration:none;"
+    >
+      {{ section.settings.button_label | default: 'Call us free from your browser' | escape }}
+    </a>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Free Browser Call Button",
+  "settings": [
+    { "type": "text", "id": "line_slug", "label": "Verified InternationalCall.co slug", "default": "your-desk" },
+    { "type": "text", "id": "business_name", "label": "Business name", "default": "Our Support Desk" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Calling from abroad?" },
+    { "type": "text", "id": "subtext", "label": "Subtext", "default": "Speak with our team free from your browser. No roaming fees or app download." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Call free from your browser" },
+    {
+      "type": "select",
+      "id": "embed_mode",
+      "label": "Display mode",
+      "options": [
+        { "value": "button", "label": "Direct button link" },
+        { "value": "iframe", "label": "Inline call card (iframe)" }
+      ],
+      "default": "button"
+    }
+  ],
+  "presets": [{ "name": "Free Browser Call Button" }]
+}
+{% endschema %}
