@@ -97,3 +97,11 @@ Callers can connect free from their browser from every country outside the Unite
 - Outbound team calling (shared balance & VAT invoices): https://internationalcall.co/teams
 - Full machine-readable reference: https://internationalcall.co/llms-full.txt
 - Support: hello@internationalcall.co
+
+## Drop-in CMS & Industry Templates
+
+- **WordPress (Gutenberg / Elementor / Divi):** [`examples/wordpress-block.html`](examples/wordpress-block.html)
+- **Shopify Online Store 2.0 Section:** [`examples/shopify-liquid-section.liquid`](examples/shopify-liquid-section.liquid)
+- **Webflow, Squarespace & Wix:** [`examples/webflow-squarespace-wix.md`](examples/webflow-squarespace-wix.md)
+- **Industry Email & Contact-Page Templates (Clinics, Relocation, Expat Tax, Boutique Hotels):** [`examples/vertical-templates.md`](examples/vertical-templates.md)
+- **2027 Carrier Roaming vs Browser Calling Cost Benchmark (CC BY 4.0):** [Hugging Face dataset](https://huggingface.co/datasets/internationalcall/carrier-roaming-vs-browser-calling-2027)
